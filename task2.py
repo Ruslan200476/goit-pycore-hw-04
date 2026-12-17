@@ -5,10 +5,12 @@ def get_cats_info(path):
         # Відкриваємо файл у режимі читання з кодуванням UTF-8
         with open(path, "r", encoding="utf-8") as fh:
             for line in fh:
-                line = line.strip() # Пропускаємо порожні рядки, якщо вони є у файлі
+                line = line.strip() 
+                # Пропускаємо порожні рядки, якщо вони є у файлі
                 if not line:
                     continue
-                cat_id, name, age = line.split(",") # Розділяємо рядок на id, ім'я та вік кота
+                # Розділяємо рядок на id, ім'я та вік кота
+                cat_id, name, age = line.split(",") 
                 cat = {"id": cat_id, "name": name, "age": age}
                 cats.append(cat)
     # Захист від помилок: немає файлу 
